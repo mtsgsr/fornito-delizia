@@ -10,13 +10,15 @@ export async function getMenu() {
   return data;
 }
 
-export async function getOrder(id: number) {
-  const response = await fetch(`${API_URL}/order/${id}?apikey=${API_KEY}`);
+export async function getOrder(id: string) {
+  const response = await fetch(
+    `${API_URL}/order?apikey=${API_KEY}&id=eq.${id}&select=*`
+  );
 
   if (!response.ok) throw new Error(`Couldn't find order ${id}`);
 
   const data = await response.json();
-  return data;
+  return data[0];
 }
 
 // export async function createOrder(newOrder) {
