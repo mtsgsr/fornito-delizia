@@ -1,5 +1,6 @@
 import React from "react";
-import { Form, useNavigation } from "react-router-dom";
+import { Form, useActionData, useNavigation } from "react-router-dom";
+import { OrderError } from "../../types/Order";
 
 // For dev purposes
 const fakeCart = [
@@ -32,6 +33,8 @@ export default function CreateOrder() {
   const isSubmitting = navigation.state === "submitting";
   const cart = fakeCart;
 
+  const formErrors = useActionData() as OrderError;
+
   return (
     <div>
       <h2>Realizar pedido</h2>
@@ -47,6 +50,7 @@ export default function CreateOrder() {
           <div>
             <input id="phone" type="tel" name="phone" required />
           </div>
+          {formErrors?.phone && <p className="error">{formErrors.phone}</p>}
         </div>
 
         <div>

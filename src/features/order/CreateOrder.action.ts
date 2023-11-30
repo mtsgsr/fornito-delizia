@@ -1,5 +1,12 @@
 import { ActionFunctionArgs, redirect } from "react-router-dom";
-import { Cart, createOrder } from "../../services/apiRestaurant";
+import { createOrder } from "../../services/apiRestaurant";
+import { Cart } from "../../types/Cart";
+import { OrderError } from "../../types/Order";
+
+const isValidPhone = (phone: string) =>
+  /^\+?\d{1,4}?[-.\s]?\(?\d{1,3}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}$/.test(
+    phone
+  );
 
 export async function action({ request }: ActionFunctionArgs) {
   const formData = await request.formData();
@@ -15,6 +22,16 @@ export async function action({ request }: ActionFunctionArgs) {
     estimated_delivery: new Date().toISOString(),
     priority: data.priority === "on",
   };
+
+  const errors: OrderError = {};
+
+  if (!isValidPhone(order.phone)) {
+    errors.phone = "Invalid phone number";
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return errors;
+  }
 
   const newOrder = await createOrder(order);
   return redirect(`/order/${newOrder.id}`);
