@@ -8,11 +8,11 @@ export default function AppLayout() {
   const isLoading = navigation.state === "loading";
 
   return (
-    <div>
+    <div className="grid h-screen grid-rows-[auto_1fr_auto]">
       {isLoading && <Spinner />}
       <Header />
 
-      <main>
+      <main className="mx-auto max-w-3xl">
         <Outlet />
       </main>
 

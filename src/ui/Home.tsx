@@ -1,10 +1,10 @@
 export default function Home() {
   return (
-    <div>
-      <h1>
-        The best pizza.
+    <div className="my-10 px-4 text-center sm:my-16">
+      <h1 className="mb-8 text-xl font-semibold md:text-3xl">
+        A melhor pizza do Rio de Janeiro.
         <br />
-        Straight out of the oven, straight to you.
+        <span className="text-yellow-500">Do forno, pra você</span>
       </h1>
     </div>
   );
