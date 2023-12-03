@@ -1,6 +1,7 @@
 import React from "react";
 import { Form, useActionData, useNavigation } from "react-router-dom";
 import { OrderError } from "../../types/Order";
+import Button from "../../ui/Button";
 
 // For dev purposes
 const fakeCart = [
@@ -36,36 +37,67 @@ export default function CreateOrder() {
   const formErrors = useActionData() as OrderError;
 
   return (
-    <div>
-      <h2>Realizar pedido</h2>
+    <div className="px-4 py-6">
+      <h2 className="mb-8 text-xl font-semibold">
+        Digite os dados abaixo para realizar o pedido
+      </h2>
 
       <Form method="POST">
-        <div>
-          <label htmlFor="customer">Nome</label>
-          <input id="customer" type="text" name="customer" required />
+        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center">
+          <label htmlFor="customer" className="sm:basis-40">
+            Nome
+          </label>
+          <input
+            id="customer"
+            type="text"
+            name="customer"
+            required
+            className="input grow"
+          />
         </div>
 
-        <div>
-          <label htmlFor="phone">Celular</label>
-          <div>
-            <input id="phone" type="tel" name="phone" required />
+        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center">
+          <label htmlFor="phone" className="sm:basis-40">
+            Celular
+          </label>
+          <div className="grow">
+            <input
+              id="phone"
+              type="tel"
+              name="phone"
+              required
+              className="input w-full"
+            />
           </div>
-          {formErrors?.phone && <p className="error">{formErrors.phone}</p>}
+          {formErrors?.phone && (
+            <p className="mt-2 rounded-md bg-red-100 p-2 text-xs text-red-700">
+              {formErrors.phone}
+            </p>
+          )}
         </div>
 
-        <div>
-          <label htmlFor="address">Endereço</label>
+        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center">
+          <label htmlFor="address" className="sm:basis-40">
+            Endereço
+          </label>
           <div>
-            <input id="address" type="text" name="address" required />
+            <input
+              id="address"
+              type="text"
+              name="address"
+              required
+              className="input w-full"
+            />
           </div>
         </div>
 
-        <div>
+        <div className="mb-12 flex items-center gap-5">
           <input
             type="checkbox"
             name="priority"
             id="priority"
             onChange={e => setPriority(e.target.checked)}
+            className="h-6 w-6 accent-yellow-400 focus:outline-none focus:ring focus:ring-yellow-400 focus:ring-offset-2"
           />
           <label htmlFor="priority">Quer prioridade no seu pedido?</label>
         </div>
@@ -86,9 +118,9 @@ export default function CreateOrder() {
                 : 0
             }
           />
-          <button disabled={isSubmitting} type="submit">
-            {isSubmitting ? "Preparando pedido" : "Fazer pedido"}
-          </button>
+          <Button disabled={isSubmitting} type="submit" variant="primary">
+            {isSubmitting ? "Enviando..." : "Realizar pedido"}
+          </Button>
         </div>
       </Form>
     </div>
