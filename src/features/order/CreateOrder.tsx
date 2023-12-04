@@ -2,6 +2,7 @@ import React from "react";
 import { Form, useActionData, useNavigation } from "react-router-dom";
 import { OrderError } from "../../types/Order";
 import Button from "../../ui/Button";
+import { useAppSelector } from "../../hooks";
 
 // For dev purposes
 const fakeCart = [
@@ -29,6 +30,7 @@ const fakeCart = [
 ];
 
 export default function CreateOrder() {
+  const username = useAppSelector(state => state.user.username);
   const [priority, setPriority] = React.useState(false);
   const navigation = useNavigation();
   const isSubmitting = navigation.state === "submitting";
@@ -51,6 +53,7 @@ export default function CreateOrder() {
             id="customer"
             type="text"
             name="customer"
+            defaultValue={username}
             required
             className="input grow"
           />
