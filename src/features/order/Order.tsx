@@ -1,14 +1,19 @@
-import { useLoaderData } from "react-router-dom";
+import React from "react";
+import { useFetcher, useLoaderData } from "react-router-dom";
+import { Menu } from "../../types/Menu";
+import { Order } from "../../types/Order";
 import {
   calcMinutesLeft,
   formatCurrency,
   formatDate,
 } from "../../utils/helpers";
-import { Order } from "../../types/Order";
 import OrderItem from "./OrderItem";
 
 export default function Order() {
   const order = useLoaderData() as Order;
+  const fetcher = useFetcher();
+  const menu = fetcher.data as Menu[];
+
   const {
     id,
     status,
@@ -20,6 +25,10 @@ export default function Order() {
   } = order;
 
   const deliveryIn = calcMinutesLeft(estimatedDelivery);
+
+  React.useEffect(() => {
+    if (!fetcher.data && fetcher.state === "idle") fetcher.load("/menu");
+  }, [fetcher]);
 
   return (
     <div className="space-y-8 px-4 py-6">
@@ -51,7 +60,14 @@ export default function Order() {
 
       <ul className="dive-stone-200 divide-y border-b border-t">
         {cart.map(item => (
-          <OrderItem key={item.id} item={item} />
+          <OrderItem
+            key={item.id}
+            item={item}
+            isLoadingIngredients={fetcher.state === "loading"}
+            ingredients={
+              menu?.find(menuItem => menuItem.id === item.id)?.ingredients
+            }
+          />
         ))}
       </ul>
 
