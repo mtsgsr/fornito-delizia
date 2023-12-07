@@ -18,13 +18,13 @@ export default function CreateUser() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <p className="mb-4 text-sm text-stone-600 md:text-base">
-        Comece nos dizendo o seu nome:{" "}
+      <p className="mb-4 text-base text-stone-600 md:text-lg">
+        Identifique-se abaixo
       </p>
 
       <input
         type="text"
-        placeholder="Digite o seu nome e sobrenome"
+        placeholder="Nome"
         value={username}
         onChange={event => setUsername(event.target.value)}
         className="input mb-8 w-72"
