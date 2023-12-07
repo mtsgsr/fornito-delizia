@@ -54,19 +54,17 @@ export async function createOrder(newOrder: NewOrder): Promise<Order> {
   return data;
 }
 
-// export async function updateOrder(id, updateObj) {
-//   try {
-//     const response = await fetch(`${API_URL}/order/${id}?apikey=${API_KEY}`, {
-//       method: "PATCH",
-//       body: JSON.stringify(updateObj),
-//       headers: {
-//         "Content-Type": "application/json",
-//       },
-//     });
-//     if (!response.ok) throw Error();
-//     const data = await response.json();
-//     return data;
-//   } catch (error) {
-//     throw new Error("Failed updating your order");
-//   }
-// }
+export async function updateOrder(id: string, updatedObj: Partial<Order>) {
+  const response = await fetch(`${API_URL}/order?id=eq.${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(updatedObj),
+    headers: {
+      "Content-Type": "application/json",
+      apikey: API_KEY,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed updating your order");
+  }
+}

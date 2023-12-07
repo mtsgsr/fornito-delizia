@@ -9,6 +9,7 @@ import Order from "./features/order/Order";
 import { loader as orderLoader } from "./features/order/Order.loader";
 import CreateOrder from "./features/order/CreateOrder";
 import { action as createOrderAction } from "./features/order/CreateOrder.action";
+import { action as updateOrderAction } from "./features/order/UpdateOrder.action";
 import AppLayout from "./ui/AppLayout";
 import Error from "./ui/Error";
 
@@ -42,6 +43,7 @@ const router = createBrowserRouter([
         element: <Order />,
         loader: orderLoader,
         errorElement: <Error />,
+        action: updateOrderAction,
       },
     ],
   },
