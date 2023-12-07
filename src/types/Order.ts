@@ -13,6 +13,17 @@ export type Order = {
   address: string;
 };
 
+export type NewOrder = {
+  customer: string;
+  phone: string;
+  address: string;
+  cart: Cart[];
+  order_price: number;
+  priority_price: number;
+  estimated_delivery: string;
+  priority: boolean;
+};
+
 export type OrderError = {
   phone?: string;
 };
