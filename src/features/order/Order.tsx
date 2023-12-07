@@ -36,7 +36,7 @@ export default function Order() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-xl font-semibold">Status do pedido #{id}</h2>
 
-        <div className="space-x-2">
+        <div className="flex flex-wrap gap-2">
           {priority && (
             <span className="rounded-full bg-red-500 px-3 py-1 text-sm font-semibold uppercase tracking-wide text-red-50">
               Prioridade
@@ -48,10 +48,10 @@ export default function Order() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-stone-200 px-6 py-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-stone-200 px-6 py-5 sm:gap-4">
         <p className="font-medium">
           {deliveryIn >= 0
-            ? `${calcMinutesLeft(estimatedDelivery)} restantes`
+            ? `${calcMinutesLeft(estimatedDelivery)} minutos restantes`
             : "Pedido entregue"}
         </p>
         <p className="text-xs text-stone-500">
