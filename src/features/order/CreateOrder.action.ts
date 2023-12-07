@@ -20,9 +20,7 @@ export async function action({ request }: ActionFunctionArgs) {
     address: data.address as string,
     cart: JSON.parse(data.cart as string) as Cart[],
     order_price: data.order_price as unknown as number,
-    priority_price: data.priority_price as unknown as number,
-    estimated_delivery: new Date().toISOString(),
-    priority: data.priority === "true",
+    priority: data.priority === "on",
   };
 
   const errors: OrderError = {};
