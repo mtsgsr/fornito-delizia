@@ -1,34 +1,17 @@
+import { useAppDispatch, useAppSelector } from "../../hooks";
 import Button from "../../ui/Button";
 import LinkButton from "../../ui/LinkButton";
 import CartItem from "./CartItem";
-
-// For dev purposes
-const fakeCart = [
-  {
-    id: 12,
-    name: "Mediterranean",
-    quantity: 2,
-    unit_price: 16,
-    total: 32,
-  },
-  {
-    id: 6,
-    name: "Vegetale",
-    quantity: 1,
-    unit_price: 13,
-    total: 13,
-  },
-  {
-    id: 11,
-    name: "Spinach and Mushroom",
-    quantity: 1,
-    unit_price: 15,
-    total: 15,
-  },
-];
+import EmptyCart from "./EmptyCart";
+import { clearCart, getCart } from "./cartSlice";
 
 export default function Cart() {
-  const cart = fakeCart;
+  const cart = useAppSelector(getCart);
+  const dispatch = useAppDispatch();
+
+  if (!cart.length) {
+    return <EmptyCart />;
+  }
 
   return (
     <section className="px-4 py-3">
@@ -47,7 +30,9 @@ export default function Cart() {
           Fazer pedido
         </Button>
 
-        <Button variant="secondary">Limpar carrinho</Button>
+        <Button variant="secondary" onClick={() => dispatch(clearCart())}>
+          Limpar carrinho
+        </Button>
       </div>
     </section>
   );

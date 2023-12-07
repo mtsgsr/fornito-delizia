@@ -15,7 +15,7 @@ export default function SearchOrder() {
   return (
     <form onSubmit={handleSubmit}>
       <input
-        placeholder="Search order"
+        placeholder="Buscar pedido"
         type="text"
         value={query}
         onChange={e => setQuery(e.target.value)}

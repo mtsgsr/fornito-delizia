@@ -3,40 +3,25 @@ import { Form, useActionData, useNavigation } from "react-router-dom";
 import { OrderError } from "../../types/Order";
 import Button from "../../ui/Button";
 import { useAppSelector } from "../../hooks";
-
-// For dev purposes
-const fakeCart = [
-  {
-    id: 12,
-    name: "Mediterranean",
-    quantity: 2,
-    unit_price: 16,
-    total: 32,
-  },
-  {
-    id: 6,
-    name: "Vegetale",
-    quantity: 1,
-    unit_price: 13,
-    total: 13,
-  },
-  {
-    id: 11,
-    name: "Spinach and Mushroom",
-    quantity: 1,
-    unit_price: 15,
-    total: 15,
-  },
-];
+import { getCart, getCartPrice } from "../cart/cartSlice";
+import EmptyCart from "../cart/EmptyCart";
+import { formatCurrency } from "../../utils/helpers";
 
 export default function CreateOrder() {
   const username = useAppSelector(state => state.user.username);
   const [priority, setPriority] = React.useState(false);
   const navigation = useNavigation();
   const isSubmitting = navigation.state === "submitting";
-  const cart = fakeCart;
+  const cart = useAppSelector(getCart);
+  const totalCartPrice = useAppSelector(getCartPrice);
+  const priorityPrice = priority ? totalCartPrice * 0.2 : 0;
+  const totalPrice = totalCartPrice + priorityPrice;
 
   const formErrors = useActionData() as OrderError;
+
+  if (!cart.length) {
+    return <EmptyCart />;
+  }
 
   return (
     <div className="px-4 py-6">
@@ -122,7 +107,9 @@ export default function CreateOrder() {
             }
           />
           <Button disabled={isSubmitting} type="submit" variant="primary">
-            {isSubmitting ? "Enviando..." : "Realizar pedido"}
+            {isSubmitting
+              ? "Enviando..."
+              : `Realizar pedido ${formatCurrency(totalPrice)}`}
           </Button>
         </div>
       </Form>

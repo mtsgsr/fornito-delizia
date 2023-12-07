@@ -1,11 +1,13 @@
-import { Link } from "react-router-dom";
+import LinkButton from "../../ui/LinkButton";
 
 export default function EmptyCart() {
   return (
-    <div>
-      <Link to="/menu">&larr; Voltar para o cardápio</Link>
+    <div className="px-4 py-3">
+      <LinkButton to="/menu">Voltar para o cardápio</LinkButton>
 
-      <p>Carrinho vazio. Adicione alguma pizza para prosseguir</p>
+      <p className="mt-7 font-semibold">
+        Carrinho vazio. Adicione alguma pizza para prosseguir
+      </p>
     </div>
   );
 }
