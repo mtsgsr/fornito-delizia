@@ -2,15 +2,17 @@ import { Cart } from "./Cart";
 
 export type Order = {
   id: string;
-  status: string;
+  customer: string;
+  phone: string;
+  address: string;
+  payment_method: "credit_card" | "debit_card" | "cash" | "pix";
   priority: boolean;
   priority_price: number;
   order_price: number;
   estimated_delivery: string;
   cart: Cart[];
-  customer: string;
-  phone: string;
-  address: string;
+  status: string;
+  neighborhood_id: number;
 };
 
 export type NewOrder = {
