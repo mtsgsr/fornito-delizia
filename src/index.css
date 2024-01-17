@@ -4,7 +4,7 @@
 
 @layer components {
   .input {
-    @apply rounded-full border border-stone-200 px-4 py-2 text-sm transition-all duration-300 placeholder:text-stone-400 focus:outline-none focus:ring focus:ring-yellow-400 md:px-6 md:py-3;
+    @apply rounded-full border border-stone-200 px-4 py-2 text-sm transition-all duration-300 placeholder:text-stone-400 focus:outline-none focus:ring focus:ring-yellow-400 md:px-6 md:py-3 outline-none disabled:bg-stone-200 disabled:border-dashed disabled:border-stone-400 autofill:shadow-[inset_0_0_0px_1000px_#ffffff];
   }
 
   .spinner {
