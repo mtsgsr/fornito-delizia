@@ -1,5 +1,6 @@
 import { Menu } from "../types/Menu";
-import { Order, NewOrder } from "../types/Order";
+import { Neighborhood } from "../types/Neighborhood";
+import { NewOrder, Order } from "../types/Order";
 
 const API_URL = import.meta.env.VITE_API_URL;
 const API_KEY = import.meta.env.VITE_API_KEY;
@@ -67,4 +68,17 @@ export async function updateOrder(id: string, updatedObj: Partial<Order>) {
   if (!response.ok) {
     throw new Error("Failed updating your order");
   }
+}
+
+export async function getNeighborhoods(): Promise<Neighborhood> {
+  const response = await fetch(`${API_URL}/neighborhood`, {
+    headers: {
+      "Content-Type": "application/json",
+      apikey: API_KEY,
+    },
+  });
+
+  if (!response.ok) throw new Error("Failed getting neighborhoods");
+
+  return await response.json();
 }
