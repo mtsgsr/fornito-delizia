@@ -2,6 +2,7 @@ import React from "react";
 import { useFetcher, useLoaderData } from "react-router-dom";
 import { Menu } from "../../types/Menu";
 import { Order } from "../../types/Order";
+import { PAYMENT_METHODS } from "../../utils/constants";
 import {
   calcMinutesLeft,
   formatCurrency,
@@ -11,19 +12,18 @@ import OrderItem from "./OrderItem";
 import UpdateOrder from "./UpdateOrder";
 
 export default function Order() {
-  const order = useLoaderData() as Order;
-  const fetcher = useFetcher();
-  const menu = fetcher.data as Menu[];
-
   const {
     id,
     status,
+    payment_method: paymentMethod,
     priority,
     priority_price: priorityPrice,
     order_price: orderPrice,
     estimated_delivery: estimatedDelivery,
     cart,
-  } = order;
+  } = useLoaderData() as Order;
+  const fetcher = useFetcher();
+  const menu = fetcher.data as Menu[];
 
   const deliveryIn = calcMinutesLeft(estimatedDelivery);
 
@@ -55,7 +55,7 @@ export default function Order() {
             : "Pedido entregue"}
         </p>
         <p className="text-xs text-stone-500">
-          (Previsão de entrega: {formatDate(estimatedDelivery)})
+          Previsão de entrega: {formatDate(estimatedDelivery)}
         </p>
       </div>
 
@@ -73,6 +73,10 @@ export default function Order() {
       </ul>
 
       <div className="space-y-2 bg-stone-200 px-6 py-5">
+        <p className="text-sm font-medium text-stone-600">
+          Forma de pagamento:{" "}
+          <span className="font-bold">{PAYMENT_METHODS[paymentMethod]}</span>
+        </p>
         <p className="text-sm font-medium text-stone-600">
           Valor do pedido: {formatCurrency(orderPrice)}
         </p>
