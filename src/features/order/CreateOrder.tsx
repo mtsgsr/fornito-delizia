@@ -1,23 +1,49 @@
 import React from "react";
-import { Form, useActionData, useNavigation } from "react-router-dom";
+import {
+  Form,
+  useActionData,
+  useLoaderData,
+  useNavigation,
+} from "react-router-dom";
+import { useAppSelector } from "../../hooks";
+import { Cart } from "../../types/Cart";
+import { Neighborhood } from "../../types/Neighborhood";
 import { OrderError } from "../../types/Order";
 import Button from "../../ui/Button";
-import { useAppSelector } from "../../hooks";
-import { getCart, getCartPrice } from "../cart/cartSlice";
-import EmptyCart from "../cart/EmptyCart";
+import FieldContainer from "../../ui/FieldContainer";
+import InputField from "../../ui/InputField";
+import Select from "../../ui/Select";
+import { PAYMENT_METHODS } from "../../utils/constants";
 import { formatCurrency } from "../../utils/helpers";
+import { houseNumberMask, phoneMask } from "../../utils/inputMasks";
+import EmptyCart from "../cart/EmptyCart";
+import { getCart, getCartPrice } from "../cart/cartSlice";
+
+type OrderData = {
+  username: string;
+  cart: Cart[];
+  cartPrice: number;
+};
 
 export default function CreateOrder() {
-  const username = useAppSelector(state => state.user.username);
+  const { username, cart, cartPrice }: OrderData = {
+    username: useAppSelector(state => state.user.username),
+    cart: useAppSelector(getCart),
+    cartPrice: useAppSelector(getCartPrice),
+  };
+  const neighborhoods = useLoaderData() as Neighborhood[];
   const [priority, setPriority] = React.useState(false);
+  const [houseNumber, setHouseNumber] = React.useState("");
   const navigation = useNavigation();
   const isSubmitting = navigation.state === "submitting";
-  const cart = useAppSelector(getCart);
-  const totalCartPrice = useAppSelector(getCartPrice);
-  const priorityPrice = priority ? totalCartPrice * 0.2 : 0;
-  const totalPrice = totalCartPrice + priorityPrice;
-
+  const priorityPrice = priority ? cartPrice * 0.2 : 0;
+  const totalPrice = cartPrice + priorityPrice;
   const formErrors = useActionData() as OrderError;
+
+  const handlePhoneChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const formattedValue = phoneMask(event.target.value);
+    event.target.value = formattedValue;
+  };
 
   if (!cart.length) {
     return <EmptyCart />;
@@ -30,82 +56,103 @@ export default function CreateOrder() {
       </h2>
 
       <Form method="POST">
-        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center">
-          <label htmlFor="customer" className="sm:basis-40">
-            Nome
-          </label>
-          <input
+        <FieldContainer>
+          <InputField
             id="customer"
-            type="text"
             name="customer"
+            label="Nome"
+            type="text"
             defaultValue={username}
-            required
-            className="input grow"
           />
-        </div>
+        </FieldContainer>
 
-        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center">
-          <label htmlFor="phone" className="sm:basis-40">
-            Celular
-          </label>
-          <div className="grow">
-            <input
-              id="phone"
-              type="tel"
-              name="phone"
-              required
-              className="input w-full"
-            />
-          </div>
+        <FieldContainer>
+          <InputField
+            id="phone"
+            name="phone"
+            label="Celular"
+            type="tel"
+            onChange={handlePhoneChange}
+          />
           {formErrors?.phone && (
-            <p className="mt-2 rounded-md bg-red-100 p-2 text-xs text-red-700">
+            <p className="my-4 rounded-md bg-red-100 p-2 text-xs text-red-700 font-semibold grow">
               {formErrors.phone}
             </p>
           )}
-        </div>
+        </FieldContainer>
 
-        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center">
-          <label htmlFor="address" className="sm:basis-40">
-            Endereço
-          </label>
-          <div>
-            <input
-              id="address"
-              type="text"
-              name="address"
-              required
-              className="input w-full"
-            />
-          </div>
-        </div>
+        <FieldContainer>
+          <Select name="neighborhood" label="Bairro">
+            {neighborhoods.map(neighborhood => (
+              <option key={neighborhood.id} value={neighborhood.id}>
+                {neighborhood.name}
+              </option>
+            ))}
+          </Select>
+        </FieldContainer>
 
-        <div className="mb-12 flex items-center gap-5">
-          <input
+        <FieldContainer>
+          <InputField id="street" name="street" label="Rua" type="text" />
+        </FieldContainer>
+
+        <FieldContainer>
+          <InputField
+            type="text"
+            id="house-number"
+            name="house_number"
+            label="Número"
+            maxLength={5}
+            value={houseNumber}
+            onChange={event =>
+              setHouseNumber(houseNumberMask(event.target.value))
+            }
+            disabled={houseNumber === "SN"}
+          >
+            <FieldContainer className="absolute flex items-center right-4">
+              <InputField
+                type="checkbox"
+                id="no-number"
+                label="Sem número"
+                labelClassName="text-xs mr-2"
+                inputClassName="w-4 h-4 accent-yellow-400"
+                onChange={event =>
+                  setHouseNumber(event.target.checked ? "SN" : "")
+                }
+              />
+            </FieldContainer>
+          </InputField>
+        </FieldContainer>
+
+        <FieldContainer>
+          <Select
+            id="payment-method"
+            name="payment_method"
+            label="Forma de pagamento"
+          >
+            {Object.keys(PAYMENT_METHODS).map(method => (
+              <option key={method} value={method}>
+                {PAYMENT_METHODS[method]}
+              </option>
+            ))}
+          </Select>
+        </FieldContainer>
+
+        <FieldContainer className="my-12 flex flex-row-reverse items-center gap-5">
+          <InputField
             type="checkbox"
-            name="priority"
             id="priority"
-            onChange={e => setPriority(e.target.checked)}
-            className="h-6 w-6 accent-yellow-400 focus:outline-none focus:ring focus:ring-yellow-400 focus:ring-offset-2"
+            name="priority"
+            label="Quer prioridade no seu pedido?"
+            onChange={event => setPriority(event.target.checked)}
+            inputClassName="h-6 w-6 accent-yellow-400"
+            labelClassName="basis-full"
           />
-          <label htmlFor="priority">Quer prioridade no seu pedido?</label>
-        </div>
+        </FieldContainer>
 
         <div>
           <input type="hidden" name="cart" value={JSON.stringify(cart)} />
-          <input
-            type="hidden"
-            name="order_price"
-            value={cart.reduce((acc, curr) => acc + curr.total, 0)}
-          />
-          <input
-            type="hidden"
-            name="priority_price"
-            value={
-              priority
-                ? cart.reduce((acc, curr) => acc + curr.total, 0) * 1.2
-                : 0
-            }
-          />
+          <input type="hidden" name="order_price" value={cartPrice} />
+          <input type="hidden" name="priority_price" value={priorityPrice} />
           <Button disabled={isSubmitting} type="submit" variant="primary">
             {isSubmitting
               ? "Enviando..."
