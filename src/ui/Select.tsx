@@ -9,7 +9,7 @@ export default function Select({ name, label, children }: SelectProps) {
   return (
     <>
       <label htmlFor={name} className="sm:basis-40">
-        <span className="capitalize">{label}</span>
+        {label}
       </label>
       <select name={name} id={name} className="input grow px-2">
         {children}
