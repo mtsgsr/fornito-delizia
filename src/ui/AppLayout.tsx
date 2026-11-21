@@ -8,11 +8,11 @@ export default function AppLayout() {
   const isLoading = navigation.state === "loading";
 
   return (
-    <div className="grid h-screen grid-rows-[auto_1fr_auto]">
+    <div className="flex min-h-screen flex-col">
       {isLoading && <Spinner />}
       <Header />
 
-      <main className="mx-auto max-w-3xl">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         <Outlet />
       </main>
 

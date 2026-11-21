@@ -9,34 +9,49 @@ export default function CreateUser() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
+  const hasName = username.trim() !== "";
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!username) return;
-    dispatch(updateName(username));
+    if (!hasName) return;
+    dispatch(updateName(username.trim()));
     navigate("/menu");
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <p className="mb-4 text-base text-stone-600 md:text-lg">
-        Identifique-se abaixo
-      </p>
+    <form onSubmit={handleSubmit} className="w-full space-y-3">
+      <label
+        htmlFor="username-input"
+        className="block text-sm font-medium text-stone-600"
+      >
+        Para começar, como podemos te chamar?
+      </label>
 
-      <input
-        type="text"
-        placeholder="Nome"
-        value={username}
-        onChange={event => setUsername(event.target.value)}
-        className="input mb-8 w-72"
-      />
+      <div className="flex min-h-[54px] w-full flex-col items-stretch sm:flex-row sm:items-center">
+        <input
+          id="username-input"
+          type="text"
+          placeholder="Seu nome"
+          value={username}
+          onChange={event => setUsername(event.target.value)}
+          className="input h-12 w-full min-w-0 flex-1 bg-stone-50 transition-all duration-300 ease-out motion-reduce:transition-none"
+        />
 
-      {username !== "" && (
-        <div>
-          <Button variant="primary" type="submit">
-            Confirmar
-          </Button>
+        <div
+          aria-hidden={!hasName}
+          className={`grid shrink-0 transition-all duration-300 ease-out motion-reduce:transition-none ${
+            hasName
+              ? "mt-3 grid-cols-[1fr] grid-rows-[1fr] opacity-100 sm:ml-3 sm:mt-0"
+              : "pointer-events-none mt-0 grid-cols-[0fr] grid-rows-[0fr] opacity-0 sm:ml-0"
+          }`}
+        >
+          <div className="overflow-hidden p-0.5">
+            <Button variant="primary" type="submit" disabled={!hasName}>
+              Começar
+            </Button>
+          </div>
         </div>
-      )}
+      </div>
     </form>
   );
 }

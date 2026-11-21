@@ -50,9 +50,9 @@ export default function CreateOrder() {
   }
 
   return (
-    <div className="px-4 py-6">
-      <h2 className="mb-8 text-xl font-semibold">
-        Digite os dados abaixo para realizar o pedido
+    <div className="mx-auto max-w-2xl rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm sm:p-8">
+      <h2 className="mb-6 text-2xl font-extrabold tracking-tight text-stone-900">
+        Finalizar pedido
       </h2>
 
       <Form method="POST">
@@ -149,14 +149,27 @@ export default function CreateOrder() {
           />
         </FieldContainer>
 
-        <div>
+        <div className="flex flex-col gap-4 border-t border-stone-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <input type="hidden" name="cart" value={JSON.stringify(cart)} />
           <input type="hidden" name="order_price" value={cartPrice} />
           <input type="hidden" name="priority_price" value={priorityPrice} />
+
+          <div className="text-left">
+            <p className="text-xs font-semibold uppercase tracking-wider text-stone-400">
+              Total do pedido
+            </p>
+            <p className="text-2xl font-extrabold text-stone-900">
+              {formatCurrency(totalPrice)}
+            </p>
+            {priority && (
+              <p className="text-xs font-medium text-yellow-700">
+                Inclui {formatCurrency(priorityPrice)} de prioridade
+              </p>
+            )}
+          </div>
+
           <Button disabled={isSubmitting} type="submit" variant="primary">
-            {isSubmitting
-              ? "Enviando..."
-              : `Realizar pedido ${formatCurrency(totalPrice)}`}
+            {isSubmitting ? "Enviando..." : "Realizar pedido"}
           </Button>
         </div>
       </Form>

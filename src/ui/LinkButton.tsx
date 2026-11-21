@@ -12,7 +12,7 @@ export default function LinkButton({ to, children }: LinkBtnProps) {
   if (to === "-1")
     return (
       <button type="button" className={classNames} onClick={() => navigate(-1)}>
-        Go back
+        {children || "Voltar"}
       </button>
     );
 
