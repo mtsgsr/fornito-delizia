@@ -1,7 +1,7 @@
 import React from "react";
 import { useFetcher, useLoaderData } from "react-router-dom";
 import { Menu } from "../../types/Menu";
-import { Order } from "../../types/Order";
+import type { Order as OrderType } from "../../types/Order";
 import { PAYMENT_METHODS } from "../../utils/constants";
 import {
   calcMinutesLeft,
@@ -21,7 +21,7 @@ export default function Order() {
     order_price: orderPrice,
     estimated_delivery: estimatedDelivery,
     cart,
-  } = useLoaderData() as Order;
+  } = useLoaderData() as OrderType;
   const fetcher = useFetcher();
   const menu = fetcher.data as Menu[];
 
