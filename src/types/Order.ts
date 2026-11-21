@@ -22,6 +22,8 @@ export type NewOrder = {
   cart: Cart[];
   order_price: number;
   priority: boolean;
+  payment_method: Order["payment_method"];
+  neighborhood_id: number;
 };
 
 export type OrderError = {

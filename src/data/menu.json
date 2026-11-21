@@ -1,0 +1,425 @@
+[
+  {
+    "id": 1,
+    "name": "Calabresa",
+    "image_url": "/pizzas/calabresa.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Calabresa",
+      "Cebola",
+      "Orégano"
+    ],
+    "size": "medium",
+    "price": 20.0,
+    "sold_out": false
+  },
+  {
+    "id": 2,
+    "name": "Calabresa",
+    "image_url": "/pizzas/calabresa.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Calabresa",
+      "Cebola",
+      "Orégano"
+    ],
+    "size": "large",
+    "price": 30.0,
+    "sold_out": false
+  },
+  {
+    "id": 3,
+    "name": "Calabresa",
+    "image_url": "/pizzas/calabresa.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Calabresa",
+      "Cebola",
+      "Orégano"
+    ],
+    "size": "extra_large",
+    "price": 40.0,
+    "sold_out": false
+  },
+  {
+    "id": 4,
+    "name": "Portuguesa",
+    "image_url": "/pizzas/portuguesa.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Presunto",
+      "Calabresa",
+      "Ovo",
+      "Tomate",
+      "Pimentão",
+      "Cebola",
+      "Azeitona Preta",
+      "Orégano"
+    ],
+    "size": "medium",
+    "price": 20.0,
+    "sold_out": false
+  },
+  {
+    "id": 5,
+    "name": "Portuguesa",
+    "image_url": "/pizzas/portuguesa.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Presunto",
+      "Calabresa",
+      "Ovo",
+      "Tomate",
+      "Pimentão",
+      "Cebola",
+      "Azeitona Preta",
+      "Orégano"
+    ],
+    "size": "large",
+    "price": 30.0,
+    "sold_out": false
+  },
+  {
+    "id": 6,
+    "name": "Portuguesa",
+    "image_url": "/pizzas/portuguesa.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Presunto",
+      "Calabresa",
+      "Ovo",
+      "Tomate",
+      "Pimentão",
+      "Cebola",
+      "Azeitona Preta",
+      "Orégano"
+    ],
+    "size": "extra_large",
+    "price": 40.0,
+    "sold_out": false
+  },
+  {
+    "id": 7,
+    "name": "Marguerita",
+    "image_url": "/pizzas/marguerita.jpg",
+    "ingredients": [
+      "Molho de Tomate Artesanal",
+      "Mussarela",
+      "Tomate",
+      "Manjericão",
+      "Orégano"
+    ],
+    "size": "medium",
+    "price": 20.0,
+    "sold_out": false
+  },
+  {
+    "id": 8,
+    "name": "Marguerita",
+    "image_url": "/pizzas/marguerita.jpg",
+    "ingredients": [
+      "Molho de Tomate Artesanal",
+      "Mussarela",
+      "Tomate",
+      "Manjericão",
+      "Orégano"
+    ],
+    "size": "large",
+    "price": 30.0,
+    "sold_out": false
+  },
+  {
+    "id": 9,
+    "name": "Marguerita",
+    "image_url": "/pizzas/marguerita.jpg",
+    "ingredients": [
+      "Molho de Tomate Artesanal",
+      "Mussarela",
+      "Tomate",
+      "Manjericão",
+      "Orégano"
+    ],
+    "size": "extra_large",
+    "price": 40.0,
+    "sold_out": false
+  },
+  {
+    "id": 10,
+    "name": "Pepperoni",
+    "image_url": "/pizzas/pepperoni.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Pepperoni",
+      "Orégano"
+    ],
+    "size": "medium",
+    "price": 20.0,
+    "sold_out": false
+  },
+  {
+    "id": 11,
+    "name": "Pepperoni",
+    "image_url": "/pizzas/pepperoni.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Pepperoni",
+      "Orégano"
+    ],
+    "size": "large",
+    "price": 30.0,
+    "sold_out": false
+  },
+  {
+    "id": 12,
+    "name": "Pepperoni",
+    "image_url": "/pizzas/pepperoni.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Pepperoni",
+      "Orégano"
+    ],
+    "size": "extra_large",
+    "price": 40.0,
+    "sold_out": false
+  },
+  {
+    "id": 13,
+    "name": "Quatro queijos",
+    "image_url": "/pizzas/quatro-queijos.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Parmesão",
+      "Provolone",
+      "Gorgonzola",
+      "Orégano"
+    ],
+    "size": "medium",
+    "price": 20.0,
+    "sold_out": false
+  },
+  {
+    "id": 14,
+    "name": "Quatro queijos",
+    "image_url": "/pizzas/quatro-queijos.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Parmesão",
+      "Provolone",
+      "Gorgonzola",
+      "Orégano"
+    ],
+    "size": "large",
+    "price": 30.0,
+    "sold_out": false
+  },
+  {
+    "id": 15,
+    "name": "Quatro queijos",
+    "image_url": "/pizzas/quatro-queijos.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Parmesão",
+      "Provolone",
+      "Gorgonzola",
+      "Orégano"
+    ],
+    "size": "extra_large",
+    "price": 40.0,
+    "sold_out": false
+  },
+  {
+    "id": 16,
+    "name": "Frango com catupiry",
+    "image_url": "/pizzas/frango-com-catupiry.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Frango",
+      "Catupiry",
+      "Orégano"
+    ],
+    "size": "medium",
+    "price": 20.0,
+    "sold_out": false
+  },
+  {
+    "id": 17,
+    "name": "Frango com catupiry",
+    "image_url": "/pizzas/frango-com-catupiry.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Frango",
+      "Catupiry",
+      "Orégano"
+    ],
+    "size": "large",
+    "price": 30.0,
+    "sold_out": false
+  },
+  {
+    "id": 18,
+    "name": "Frango com catupiry",
+    "image_url": "/pizzas/frango-com-catupiry.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Frango",
+      "Catupiry",
+      "Orégano"
+    ],
+    "size": "extra_large",
+    "price": 40.0,
+    "sold_out": false
+  },
+  {
+    "id": 19,
+    "name": "Camarão com catupiry",
+    "image_url": "/pizzas/camarao-com-catupiry.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Camarão",
+      "Catupiry",
+      "Orégano"
+    ],
+    "size": "medium",
+    "price": 30.0,
+    "sold_out": false
+  },
+  {
+    "id": 20,
+    "name": "Camarão com catupiry",
+    "image_url": "/pizzas/camarao-com-catupiry.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Camarão",
+      "Catupiry",
+      "Orégano"
+    ],
+    "size": "large",
+    "price": 40.0,
+    "sold_out": false
+  },
+  {
+    "id": 21,
+    "name": "Camarão com catupiry",
+    "image_url": "/pizzas/camarao-com-catupiry.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Camarão",
+      "Catupiry",
+      "Orégano"
+    ],
+    "size": "extra_large",
+    "price": 50.0,
+    "sold_out": false
+  },
+  {
+    "id": 22,
+    "name": "Carne seca acebolada",
+    "image_url": "/pizzas/carne-seca-acebolada.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Carne Seca",
+      "Cebola",
+      "Orégano"
+    ],
+    "size": "medium",
+    "price": 26.0,
+    "sold_out": false
+  },
+  {
+    "id": 23,
+    "name": "Carne seca acebolada",
+    "image_url": "/pizzas/carne-seca-acebolada.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Carne Seca",
+      "Cebola",
+      "Orégano"
+    ],
+    "size": "large",
+    "price": 36.0,
+    "sold_out": false
+  },
+  {
+    "id": 24,
+    "name": "Carne seca acebolada",
+    "image_url": "/pizzas/carne-seca-acebolada.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Carne Seca",
+      "Cebola",
+      "Orégano"
+    ],
+    "size": "extra_large",
+    "price": 46.0,
+    "sold_out": false
+  },
+  {
+    "id": 25,
+    "name": "Carioca",
+    "image_url": "/pizzas/carioca.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Calabresa",
+      "Bacon",
+      "Catupiry",
+      "Orégano"
+    ],
+    "size": "medium",
+    "price": 28.0,
+    "sold_out": false
+  },
+  {
+    "id": 26,
+    "name": "Carioca",
+    "image_url": "/pizzas/carioca.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Calabresa",
+      "Bacon",
+      "Catupiry",
+      "Orégano"
+    ],
+    "size": "large",
+    "price": 38.0,
+    "sold_out": false
+  },
+  {
+    "id": 27,
+    "name": "Carioca",
+    "image_url": "/pizzas/carioca.jpg",
+    "ingredients": [
+      "Molho de Tomate",
+      "Mussarela",
+      "Calabresa",
+      "Bacon",
+      "Catupiry",
+      "Orégano"
+    ],
+    "size": "extra_large",
+    "price": 48.0,
+    "sold_out": false
+  }
+]

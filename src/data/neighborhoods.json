@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1",
+    "name": "Gardênia Azul",
+    "delivery_fee": 3.0,
+    "delivery_time": 30
+  },
+  {
+    "id": "2",
+    "name": "Anil",
+    "delivery_fee": 5.0,
+    "delivery_time": 40
+  },
+  {
+    "id": "3",
+    "name": "Rio das pedras",
+    "delivery_fee": 6.0,
+    "delivery_time": 50
+  },
+  {
+    "id": "4",
+    "name": "Freguesia",
+    "delivery_fee": 7.0,
+    "delivery_time": 45
+  },
+  {
+    "id": "5",
+    "name": "Barra da Tijuca",
+    "delivery_fee": 10.0,
+    "delivery_time": 60
+  }
+]

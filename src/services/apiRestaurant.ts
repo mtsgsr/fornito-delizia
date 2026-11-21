@@ -1,84 +1,168 @@
-import { Menu } from "../types/Menu";
-import { Neighborhood } from "../types/Neighborhood";
-import { NewOrder, Order } from "../types/Order";
+import menuData from "../data/menu.json";
+import neighborhoodsData from "../data/neighborhoods.json";
+import type { Menu } from "../types/Menu";
+import type { Neighborhood } from "../types/Neighborhood";
+import type { NewOrder, Order } from "../types/Order";
 
-const API_URL = import.meta.env.VITE_API_URL;
-const API_KEY = import.meta.env.VITE_API_KEY;
+const ORDERS_STORAGE_KEY = "fornito_delizia_orders";
 
-export async function getMenu(): Promise<Menu> {
-  const response = await fetch(`${API_URL}/menu`, {
-    headers: {
-      "Content-Type": "application/json",
-      apikey: API_KEY,
+function delay(ms = 150) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function createSeedOrders(): Order[] {
+  const estimatedDelivery = new Date(Date.now() + 35 * 60 * 1000).toISOString();
+
+  return [
+    {
+      id: "FD1001",
+      customer: "Matheus",
+      phone: "21999999999",
+      address: "Rua das Palmeiras 120",
+      payment_method: "pix",
+      priority: false,
+      priority_price: 0,
+      order_price: 70,
+      estimated_delivery: estimatedDelivery,
+      status: "preparing",
+      neighborhood_id: 1,
+      cart: [
+        {
+          id: 3,
+          name: "Calabresa",
+          quantity: 1,
+          unit_price: 40,
+          total: 40,
+        },
+        {
+          id: 8,
+          name: "Marguerita",
+          quantity: 1,
+          unit_price: 30,
+          total: 30,
+        },
+      ],
     },
-  });
+  ];
+}
 
-  if (!response.ok) throw new Error("Failed getting menu");
+function readOrders(): Order[] {
+  const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+  if (!raw) {
+    const seed = createSeedOrders();
+    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(seed));
+    return seed;
+  }
 
-  return await response.json();
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as Order[]) : createSeedOrders();
+  } catch {
+    const seed = createSeedOrders();
+    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(seed));
+    return seed;
+  }
+}
+
+function writeOrders(orders: Order[]) {
+  localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+}
+
+function generateOrderId(existingOrders: Order[]): string {
+  const existingIds = new Set(existingOrders.map(order => order.id.toUpperCase()));
+  let id: string;
+  do {
+    const num = Math.floor(1000 + Math.random() * 9000);
+    id = `FD${num}`;
+  } while (existingIds.has(id));
+  return id;
+}
+
+export async function getMenu(): Promise<Menu[]> {
+  await delay();
+  return menuData as Menu[];
+}
+
+export async function getNeighborhoods(): Promise<Neighborhood[]> {
+  await delay(100);
+  return neighborhoodsData as Neighborhood[];
 }
 
 export async function getOrder(id: string): Promise<Order> {
-  const response = await fetch(`${API_URL}/order?id=eq.${id}&select=*`, {
-    headers: {
-      "Content-Type": "application/json",
-      apikey: API_KEY,
-      Accept: "application / vnd.pgrst.object + json",
-    },
-  });
+  await delay();
+  const orders = readOrders();
+  const order = orders.find(
+    item => item.id.toLowerCase() === id.trim().toLowerCase(),
+  );
 
-  if (!response.ok) throw new Error(`Couldn't find order ${id}`);
+  if (!order) {
+    throw new Error(`Não foi possível encontrar o pedido ${id}`);
+  }
 
-  const data: Order = await response.json();
-
-  return data;
+  return order;
 }
 
 export async function createOrder(newOrder: NewOrder): Promise<Order> {
-  const response = await fetch(`${API_URL}/order`, {
-    method: "POST",
-    body: JSON.stringify(newOrder),
-    headers: {
-      "Content-Type": "application/json",
-      apikey: API_KEY,
-      Prefer: "return=representation",
-      Accept: "application / vnd.pgrst.object + json",
-    },
-  });
+  await delay();
+  const orders = readOrders();
+  const orderPrice = Number(newOrder.order_price);
+  const priorityPrice = newOrder.priority ? orderPrice * 0.2 : 0;
 
-  if (!response.ok) {
-    throw new Error("Failed creating your order");
-  }
+  const neighborhood = (neighborhoodsData as Neighborhood[]).find(
+    n => String(n.id) === String(newOrder.neighborhood_id),
+  );
+  const baseMinutes = neighborhood?.delivery_time ?? 40;
+  const deliveryMinutes = newOrder.priority
+    ? Math.max(15, baseMinutes - 15)
+    : baseMinutes;
 
-  const data: Order = await response.json();
+  const createdOrder: Order = {
+    id: generateOrderId(orders),
+    customer: newOrder.customer,
+    phone: newOrder.phone,
+    address: newOrder.address,
+    payment_method: newOrder.payment_method,
+    priority: newOrder.priority,
+    priority_price: priorityPrice,
+    order_price: orderPrice,
+    estimated_delivery: new Date(
+      Date.now() + deliveryMinutes * 60 * 1000,
+    ).toISOString(),
+    cart: newOrder.cart,
+    status: "preparing",
+    neighborhood_id: Number(newOrder.neighborhood_id),
+  };
 
-  return data;
+  writeOrders([...orders, createdOrder]);
+  return createdOrder;
 }
 
 export async function updateOrder(id: string, updatedObj: Partial<Order>) {
-  const response = await fetch(`${API_URL}/order?id=eq.${id}`, {
-    method: "PATCH",
-    body: JSON.stringify(updatedObj),
-    headers: {
-      "Content-Type": "application/json",
-      apikey: API_KEY,
-    },
-  });
+  await delay();
+  const orders = readOrders();
+  const index = orders.findIndex(
+    item => item.id.toLowerCase() === id.trim().toLowerCase(),
+  );
 
-  if (!response.ok) {
-    throw new Error("Failed updating your order");
+  if (index === -1) {
+    throw new Error("Não foi possível atualizar o pedido");
   }
-}
 
-export async function getNeighborhoods(): Promise<Neighborhood> {
-  const response = await fetch(`${API_URL}/neighborhood`, {
-    headers: {
-      "Content-Type": "application/json",
-      apikey: API_KEY,
-    },
-  });
+  const current = orders[index];
+  const nextPriority = updatedObj.priority ?? current.priority;
+  const nextOrderPrice = Number(updatedObj.order_price ?? current.order_price);
+  const nextPriorityPrice = nextPriority ? nextOrderPrice * 0.2 : 0;
 
-  if (!response.ok) throw new Error("Failed getting neighborhoods");
+  orders[index] = {
+    ...current,
+    ...updatedObj,
+    order_price: nextOrderPrice,
+    priority: nextPriority,
+    priority_price:
+      updatedObj.priority_price !== undefined
+        ? updatedObj.priority_price
+        : nextPriorityPrice,
+  };
 
-  return await response.json();
+  writeOrders(orders);
 }
