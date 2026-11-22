@@ -1,23 +1,56 @@
 # Fornito Delizia
 
-On this website, users can order one or more pizzas from a menu without creating an account, just using their names
+Fornito Delizia is a web app for ordering pizza in the browser. You can [open the live Fornito Delizia app](https://fd.mtsgsr.com) to try it.
 
-## Features
+If you want to inspect an existing order without placing a new one, enter `FD1001` in the header search bar.
 
-- Requires **no user account** and no login; just their names before using the app
-- The menu is **loaded from an Rest API** from a **supabase db**
-- Users can add **multiple pizzas to a cart** before ordering
-- Ordering requires just the **user's name**, **phone number** and **address**
-- User's can mark their order as **priority** for an additional 20% of the cart price
-- Orders are made by **sending a POST request** with the order data (user data + selected pizzas) to the db via the Rest API
-- Payments are made on delivery, so **no payment processing** is necessary
-- Each order will get a **unique ID** that should be displayed, so the **user can later look up their order** based on the ID
-- Users can **update their order** and add priority even after ordering. The update is made by **sending a PATCH request** to the db via the Rest API
+## What the app does
 
-## Built with
+You can use the app with only a name and no account.
 
-- TypeScript
-- React
-- TailwindCSS
-- React router
-- Redux (React redux & redux toolkit)
+- Browse 27 menu items across 9 flavors in **Médio**, **Grande**, and **Gigante** sizes.
+- Calculate an estimated delivery time from the neighborhood you select.
+- Add priority for an extra 20% of the cart subtotal during checkout or after you place the order.
+- Save orders in `localStorage` and look them up by order ID.
+
+## Stack
+
+The project uses these libraries and tools.
+
+- React 18 and TypeScript
+- Redux Toolkit and React Redux
+- React Router v7
+- Tailwind CSS
+- Vite, ESLint, and pnpm
+
+## Run the app locally
+
+The app reads menu and neighborhood data from `src/data/menu.json` and `src/data/neighborhoods.json`. It stores orders in `localStorage`, so you do not need a `.env` file or an external database.
+
+Follow these steps to start the development server.
+
+1. Clone the repository.
+
+   ```bash
+   git clone https://github.com/mtsgsr/fornito-delizia.git
+   cd fornito-delizia
+   ```
+
+2. Install the dependencies.
+
+   ```bash
+   pnpm install
+   ```
+
+3. Start Vite in development mode.
+
+   ```bash
+   pnpm dev
+   ```
+
+## Scripts
+
+Run these commands from the repository root to verify the project.
+
+- `pnpm build`: Type-check with `tsc` and build production assets into `dist`.
+- `pnpm lint`: Run ESLint across the repository.
